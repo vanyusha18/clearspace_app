@@ -1,183 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClearSpace - Digital Cleanup Dashboard</title>
-  
-  <!-- Modern Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClearSpace - Digital Cleanup Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
-  <!-- Landing Section -->
-  <section id="landing" class="landing-section active">
-    <!-- Decorative background blobs -->
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-
-    <div class="landing-content glass-card">
-      <div class="logo-icon">✨</div>
-      <h1 class="title">ClearSpace</h1>
-      <h2 class="tagline">Take control of your digital life.</h2>
-      <p class="description">ClearSpace helps you understand your digital habits and reduce unnecessary digital clutter.</p>
-      <button id="open-dashboard-btn" class="primary-btn">Open Dashboard</button>
-    </div>
-  </section>
-
-  <!-- Dashboard Section -->
-  <section id="dashboard" class="dashboard-section hidden">
-    <!-- Decorative background blobs -->
-    <div class="blob blob-3"></div>
-    <div class="blob blob-4"></div>
-
-    <header class="dashboard-header">
-      <div class="header-left">
-        <h2>ClearSpace Dashboard</h2>
-        <span class="date-display" id="current-date">Today</span>
-      </div>
-      <button id="start-cleanup-btn" class="secondary-btn">Start Cleanup</button>
-    </header>
-
-    <main class="dashboard-grid">
-      
-      <!-- Screen Time Indicator -->
-      <div class="widget glass-card">
-        <h3 class="widget-title">Screen Time</h3>
-        <div class="metric-container">
-          <div class="main-metric">
-            <span class="number">6</span><span class="unit">h</span> <span class="number">42</span><span class="unit">m</span>
-          </div>
-          <p class="metric-subtitle text-danger">↑ 12% from yesterday</p>
+    <section id="landing" class="landing-section active">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="landing-content glass-card">
+            <div class="logo-icon">✨</div>
+            <h1 class="title">ClearSpace</h1>
+            <h2 class="tagline">Take control of your digital life.</h2>
+            <p class="description">ClearSpace helps you understand your digital habits and reduce unnecessary digital
+                clutter.</p>
+            <button id="open-dashboard-btn" class="primary-btn">Open Dashboard</button>
         </div>
-        <div class="progress-track">
-          <div class="progress-fill" style="width: 0%" data-target="75%"></div>
-        </div>
-        <div class="progress-labels">
-          <span>0h</span>
-          <span>Goal: 5h</span>
-          <span>9h</span>
-        </div>
-      </div>
-
-      <!-- Digital Clutter Score -->
-      <div class="widget glass-card">
-        <h3 class="widget-title">Digital Clutter Score</h3>
-        <div class="circular-progress-container">
-          <div class="circular-progress" data-score="65">
-            <div class="inner-circle">
-              <span class="score-value">0%</span>
-              <span class="score-label">Cluttered</span>
-            </div>
-          </div>
-        </div>
-        <p class="metric-subtitle text-warning text-center mt-2">Needs attention</p>
-      </div>
-
-      <!-- App Usage Card -->
-      <div class="widget glass-card span-2">
-        <h3 class="widget-title">Most Used Apps</h3>
-        <div class="bar-chart">
-          
-          <div class="bar-row">
-            <div class="app-info">
-              <span class="app-name">Instagram</span>
-              <span class="app-time">2h 15m</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill color-purple" style="width: 0%" data-target="80%"></div>
-            </div>
-          </div>
-
-          <div class="bar-row">
-            <div class="app-info">
-              <span class="app-name">TikTok</span>
-              <span class="app-time">1h 45m</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill color-blue" style="width: 0%" data-target="60%"></div>
-            </div>
-          </div>
-
-          <div class="bar-row">
-            <div class="app-info">
-              <span class="app-name">Twitter / X</span>
-              <span class="app-time">1h 10m</span>
-            </div>
-            <div class="bar-track">
-              <div class="bar-fill color-teal" style="width: 0%" data-target="40%"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Notification Tracker -->
-      <div class="widget glass-card">
-        <h3 class="widget-title">Notification Tracker</h3>
-        <div class="metric-container">
-          <div class="main-metric">
-            <span class="number" id="notification-count">124</span>
-          </div>
-          <p class="metric-subtitle">Received today</p>
-        </div>
-        
-        <div class="notification-sources">
-          <div class="source">
-            <span class="dot color-purple"></span> Messaging (68)
-          </div>
-          <div class="source">
-            <span class="dot color-blue"></span> Social (42)
-          </div>
-          <div class="source">
-            <span class="dot color-teal"></span> Other (14)
-          </div>
-        </div>
-      </div>
-
-    </main>
-
-    <!-- Cleanup Suggestions Section (Hidden initially) -->
-    <section id="cleanup-suggestions" class="suggestions-section hidden">
-      <h3 class="section-title">Actionable Suggestions</h3>
-      <div class="suggestions-grid">
-        
-        <div class="suggestion-card glass-card">
-          <div class="suggestion-icon">📱</div>
-          <div class="suggestion-content">
-            <h4>Dormant Apps</h4>
-            <p>You haven't used <strong>5 apps</strong> in over 10 days.</p>
-            <button class="action-link">Review & Uninstall</button>
-          </div>
-        </div>
-
-        <div class="suggestion-card glass-card">
-          <div class="suggestion-icon">🔔</div>
-          <div class="suggestion-content">
-            <h4>Notification Overload</h4>
-            <p>You received 124 notifications today, mostly from social apps.</p>
-            <button class="action-link">Mute Notifications</button>
-          </div>
-        </div>
-
-        <div class="suggestion-card glass-card">
-          <div class="suggestion-icon">📁</div>
-          <div class="suggestion-content">
-            <h4>Storage Clutter</h4>
-            <p>Your downloads folder has 2.4 GB of old, unused files.</p>
-            <button class="action-link">Organize Files</button>
-          </div>
-        </div>
-
-      </div>
     </section>
 
-  </section>
+    <section id="dashboard" class="dashboard-section hidden">
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h2>ClearSpace Dashboard</h2>
+                <span class="date-display" id="current-date">Today</span>
+            </div>
+            <button id="start-cleanup-btn" class="secondary-btn">Start Cleanup</button>
+        </header>
 
-  <script src="script.js"></script>
+        <main class="dashboard-grid">
+            <div class="widget glass-card">
+                <h3 class="widget-title">Screen Time</h3>
+                <div class="metric-container">
+                    <div class="main-metric">
+                        <span class="number">6</span><span class="unit">h</span> <span class="number">42</span><span
+                            class="unit">m</span>
+                    </div>
+                    <p class="metric-subtitle text-danger">↑ 12% from yesterday</p>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 0%" data-target="75%"></div>
+                </div>
+                <div class="progress-labels">
+                    <span>0h</span>
+                    <span>Goal: 5h</span>
+                    <span>9h</span>
+                </div>
+            </div>
+
+            <div class="widget glass-card">
+                <h3 class="widget-title">Digital Clutter Score</h3>
+                <div class="circular-progress-container">
+                    <div class="circular-progress" data-score="65">
+                        <div class="inner-circle">
+                            <span class="score-value">0%</span>
+                            <span class="score-label">Cluttered</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="metric-subtitle text-warning text-center mt-2">Needs attention</p>
+            </div>
+
+            <div class="widget glass-card span-2">
+                <h3 class="widget-title">Most Used Apps</h3>
+                <div class="bar-chart">
+                    <div class="bar-row">
+                        <div class="app-info">
+                            <span class="app-name">Instagram</span>
+                            <span class="app-time">2h 15m</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill color-purple" style="width: 0%" data-target="80%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="app-info">
+                            <span class="app-name">TikTok</span>
+                            <span class="app-time">1h 45m</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill color-blue" style="width: 0%" data-target="60%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="app-info">
+                            <span class="app-name">Twitter / X</span>
+                            <span class="app-time">1h 10m</span>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill color-teal" style="width: 0%" data-target="40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="widget glass-card">
+                <h3 class="widget-title">Notification Tracker</h3>
+                <div class="metric-container">
+                    <div class="main-metric">
+                        <span class="number" id="notification-count">124</span>
+                    </div>
+                    <p class="metric-subtitle">Received today</p>
+                </div>
+                <div class="notification-sources">
+                    <div class="source">
+                        <span class="dot color-purple"></span> Messaging (68)
+                    </div>
+                    <div class="source">
+                        <span class="dot color-blue"></span> Social (42)
+                    </div>
+                    <div class="source">
+                        <span class="dot color-teal"></span> Other (14)
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section id="cleanup-suggestions" class="suggestions-section hidden">
+            <h3 class="section-title">Actionable Suggestions</h3>
+            <div class="suggestions-grid">
+                <div class="suggestion-card glass-card">
+                    <div class="suggestion-icon">📱</div>
+                    <div class="suggestion-content">
+                        <h4>Dormant Apps</h4>
+                        <p>You haven't used <strong>5 apps</strong> in over 10 days.</p>
+                        <button class="action-link">Review & Uninstall</button>
+                    </div>
+                </div>
+                <div class="suggestion-card glass-card">
+                    <div class="suggestion-icon">🔔</div>
+                    <div class="suggestion-content">
+                        <h4>Notification Overload</h4>
+                        <p>You received 124 notifications today, mostly from social apps.</p>
+                        <button class="action-link">Mute Notifications</button>
+                    </div>
+                </div>
+                <div class="suggestion-card glass-card">
+                    <div class="suggestion-icon">📁</div>
+                    <div class="suggestion-content">
+                        <h4>Storage Clutter</h4>
+                        <p>Your downloads folder has 2.4 GB of old, unused files.</p>
+                        <button class="action-link">Organize Files</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+    <script src="script.js"></script>
 </body>
+
 </html>
